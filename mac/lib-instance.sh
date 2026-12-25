@@ -229,7 +229,7 @@ first_run_default() {
 apply_dmi_override() {
   local img
   rm -f compose.override.yaml
-  img="$(get_env DESKTOP_IMAGE)"; img="${img:-goldcage-desktop:latest}"
+  img="$(get_env DESKTOP_IMAGE)"; img="${img:-goldcage-chatgpt:latest}"
   if docker run --rm --entrypoint test "$img" -d /sys/devices/virtual/dmi/id 2>/dev/null; then
     cp compose.dmi.yaml compose.override.yaml
   fi
@@ -267,7 +267,7 @@ start_instance() {
   setup_dirs
   ensure_identity
   # 平时直接用本机已有的镜像启动，不检查更新（更新镜像请双击 mac/rebuild.command）；只有第一次没有镜像时才构建
-  img="$(get_env DESKTOP_IMAGE)"; img="${img:-goldcage-desktop:latest}"
+  img="$(get_env DESKTOP_IMAGE)"; img="${img:-goldcage-chatgpt:latest}"
   if ! docker image inspect "$img" >/dev/null 2>&1; then
     echo "第一次运行要下载并构建桌面镜像（约 6 GB），通常需要 10–30 分钟，请不要关闭这个窗口。"
     dc build || fail "镜像构建失败，请根据上面的报错排查，或附上这段输出到项目 Issue 反馈"

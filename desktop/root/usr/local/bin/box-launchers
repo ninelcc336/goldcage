@@ -14,6 +14,7 @@ CHROME_FLAGS="${EXTRA_FLAGS} --password-store=basic --no-first-run --no-default-
 mkdir -p "$APPS" "$H/Desktop"
 
 for f in /usr/share/applications/*[Cc]laude*.desktop \
+         /usr/share/applications/chatgpt.desktop \
          /usr/share/applications/google-chrome.desktop \
          /usr/share/applications/com.google.Chrome.desktop \
          /usr/share/applications/chromium.desktop; do
@@ -27,6 +28,7 @@ for f in /usr/share/applications/*[Cc]laude*.desktop \
   flags="$EXTRA_FLAGS"
   case "$base" in
     *[Cc]laude*) flags="$CLAUDE_FLAGS" ;;
+    chatgpt.desktop) flags="--no-sandbox" ;;
     *chrome*|*Chrome*|*chromium*) flags="$CHROME_FLAGS" ;;
   esac
   # 在每一行 Exec= 的可执行文件后面插入沙箱、语言与防弹窗参数（已有则不重复）

@@ -4,6 +4,8 @@
 
 <h1 align="center">GoldCage · 金丝笼</h1>
 
+> 此 Fork 保留原有 Claude 全家桶，并默认安装 ChatGPT 官方 Linux APP。配置持久化与更新方式见 [ChatGPT 使用说明](docs/chatgpt.md)。Windows 本机 Blender / FFmpeg 协作见 [视频工作流](docs/windows-video-workflow.md)。
+
 <p align="center">
   <b>给 Claude 一只金丝笼。</b>在 Docker 里运行的隔离 Linux 桌面，预装 Claude 桌面版、Claude Code 和 Chrome。<br>
   全部流量经宿主机代理，代理一断就断网；每台安装身份随机；一台电脑可以多开。

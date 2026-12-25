@@ -1,0 +1,11 @@
+#!/usr/bin/with-contenv bash
+# Restore the opt-in Windows client from its persistent data after image recreation.
+# Install/authorization is done by windows/enable-hostrun.bat on the host.
+if [ -f /config/.config/goldcage-windows-hostrun/config.json ] &&
+   [ -x /config/.local/bin/hostrun-windows ]; then
+  if [ -f /usr/local/bin/hostrun ] && [ ! -L /usr/local/bin/hostrun ]; then
+    cp -n /usr/local/bin/hostrun /usr/local/bin/hostrun.mac-original
+  fi
+  ln -sf /config/.local/bin/hostrun-windows /usr/local/bin/hostrun
+  ln -sf /config/.local/bin/hostrun-windows /usr/local/bin/hostrun-windows
+fi

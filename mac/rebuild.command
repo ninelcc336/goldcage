@@ -24,7 +24,7 @@ log "实例：${INSTANCE}（compose 项目 ${PROJECT}）"
 ensure_identity
 BAK_DIR="${HOME}/goldcage-backups"
 VOL="$(get_env DATA_VOLUME)"; VOL="${VOL:-claudebox-home}"
-IMG="$(get_env DESKTOP_IMAGE)"; IMG="${IMG:-goldcage-desktop:latest}"
+IMG="$(get_env DESKTOP_IMAGE)"; IMG="${IMG:-goldcage-chatgpt:latest}"
 PREV="${IMG%%:*}:previous"
 PORT="$(get_env DESKTOP_PORT)"; PORT="${PORT:-3000}"
 DATA_DIR="$(get_env DATA_DIR)"

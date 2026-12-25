@@ -20,11 +20,13 @@ if notice_hidden; then
 else
 
 mkdir -p "$H/Desktop" "$H/.config/autostart" "$H/.local/share/applications"
-cp "$N/notice.txt" "$DESK_FILE"
+# The fork keeps attribution in the application menu, terminal, web client and LICENSE.
+# Do not recreate the desktop text document on every start.
+rm -f "$DESK_FILE"
 cp "$N/notice.txt" /etc/motd
 cp "$N/terminal.sh" /etc/profile.d/zz-notice.sh
 cp "$N/about.desktop" "$APP"
-chown abc:abc "$DESK_FILE" "$APP" 2>/dev/null || true
+chown abc:abc "$APP" 2>/dev/null || true
   WALL_EXEC="/usr/local/bin/box-wallpaper --force /usr/local/share/notice/wallpaper.jpg"
   WEB=/usr/share/selkies/web-notice
   echo "[init] 已安装署名声明（GoldCage · jidouqie · 抖音「吉豆茄」）"

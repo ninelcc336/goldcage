@@ -1,6 +1,6 @@
 # GoldCage 桌面镜像：Debian + XFCE 桌面（Selkies 串流，浏览器访问）
 # 预装：Claude 桌面版（官方 apt 源）、Google Chrome（arm64 无官方包时退回 Chromium）、
-#       中文字体、fcitx5（已安装，默认不启动）、gnome-keyring（保存 Claude 登录状态）、ssh 客户端、keysync 输入法模块
+#       ChatGPT 官方 Linux 桌面版、中文字体、fcitx5（默认不启动）、gnome-keyring、ssh 客户端、keysync
 ARG BASE_IMAGE=lscr.io/linuxserver/webtop:debian-xfce
 
 # --- 编译 keysync GTK 输入法模块（防丢字，原理见 keysync/im-keysync.c 开头注释）---
@@ -109,3 +109,9 @@ RUN set -eux; \
         /usr/share/selkies/web-notice/index.html; \
     grep -q gc-notice /usr/share/selkies/web-notice/index.html; \
     printf '\n[ -r /etc/profile.d/zz-notice.sh ] && . /etc/profile.d/zz-notice.sh\n' >> /etc/bash.bashrc
+
+# The fork adds ChatGPT on top of the existing Claude/Chrome desktop.
+# Personal config.toml and login data stay in /config; never bake them into the image.
+ARG CHATGPT_DEB_URL
+ARG CHATGPT_DEB_SHA256
+RUN /usr/local/bin/box-install-chatgpt

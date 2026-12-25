@@ -1,0 +1,27 @@
+#!/bin/bash
+# Install the official Linux desktop application while building the image.
+set -eu
+
+arch="$(dpkg --print-architecture)"
+case "$arch" in
+  amd64|arm64) ;;
+  *) echo "ChatGPT: unsupported architecture: $arch" >&2; exit 1 ;;
+esac
+url="${CHATGPT_DEB_URL:-https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_${arch}.deb}"
+package="$(mktemp --suffix=.deb)"
+trap 'rm -f "$package"' EXIT
+curl --fail --location --retry 3 --output "$package" "$url"
+if [ -n "${CHATGPT_DEB_SHA256:-}" ]; then
+  printf '%s  %s\n' "$CHATGPT_DEB_SHA256" "$package" | sha256sum --check -
+fi
+if [ "$(dpkg-deb --field "$package" Package)" != chatgpt ] || \
+   [ "$(dpkg-deb --field "$package" Architecture)" != "$arch" ]; then
+  echo "ChatGPT: downloaded package name or architecture does not match." >&2
+  exit 1
+fi
+chmod 644 "$package"
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$package"
+command -v chatgpt
+apt-get clean
+rm -rf /var/lib/apt/lists/*

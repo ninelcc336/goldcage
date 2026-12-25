@@ -1,0 +1,11 @@
+# Files mounted into Linux or executed there must retain Unix line endings on Windows.
+*.sh text eol=lf
+# Existing Windows scripts have UTF-8 BOM + CRLF; preserve them as authored.
+*.ps1 -text
+mac/*.command text eol=lf
+desktop/Dockerfile text eol=lf
+desktop/root/** text=auto eol=lf
+windows/hostrun-windows/*.py text eol=lf
+tools/*.py text eol=lf
+proxy/resolv.conf text eol=lf
+*.bat text eol=crlf
